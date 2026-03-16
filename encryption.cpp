@@ -1,3 +1,5 @@
+
+#include <iterator>
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -42,7 +44,7 @@ void encryptFile(string inputFile, string outputFile, int key) {
   outFile << text;
 
   inFile.close();
-  outputFile.close();
+  outFile.close();
 
 }
 
