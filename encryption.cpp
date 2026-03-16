@@ -20,7 +20,7 @@ string shiftDecrypt(string text, int key) {
 }
 
 //Code for encrypting and decrypting the file using transposition
-string transposeEncrypt(string text) {
+string transpose(string text) {
   for (int i = 0; i < text.length() - 1; i+=2) {
     char temp = text[i];
     text[i] = text[i + 1];
@@ -28,3 +28,20 @@ string transposeEncrypt(string text) {
   }
 }
 //Same code is used for encrypting and decrypting
+
+//Code to Encrypt the file using shifting and transposition
+void encryptFile(string inputFile, string outputFile, int key) {
+  ifstream inFile(inputFile);
+  ofstream outFile(outputFile);
+  string text((ifstreambuf_iterator<char>(inFile)), ifstreambuf_iterator<char>());
+  
+  text = shiftEncrypt(text, key); //The file being encrypted with shifting 
+  text = transpose(text); // The file being encrypted using tranposition
+
+  outFile << text;
+
+  inFile.close();
+  outputFile.close();
+
+}
+
