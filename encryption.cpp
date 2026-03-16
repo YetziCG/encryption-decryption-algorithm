@@ -45,3 +45,20 @@ void encryptFile(string inputFile, string outputFile, int key) {
 
 }
 
+//Code to Decrypting the encrypted file
+void decryptFile(string inputFile, string outputFile, int keyt) {
+
+  ifstream inFile(inputFile);
+  ofstream outFile(outputFile);
+  
+  string text((ifstreambuf_iterator<char>(inFile)), ifstreambuf_iterator<char>());
+  
+  text = transpose(text); //revsering the transposition first
+  text =  shiftDecrypt(text, key); //revversing the shift second to complete the full decrypted file
+
+  outFile << text;
+
+  inFile.close();
+  outFile.close();
+  
+} 
