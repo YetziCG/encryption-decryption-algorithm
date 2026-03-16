@@ -60,5 +60,35 @@ void decryptFile(string inputFile, string outputFile, int keyt) {
 
   inFile.close();
   outFile.close();
-  
+
 } 
+
+int main () {
+  int choice;
+  string inputFile;
+  string outputFile;
+  int key;
+
+  std::cout << "Type 1 to Encrypt a file\n";
+  std::cout << "Type 2 to Decrypt the file \n";
+  std::cout << "Choice: ";
+  std::cin >> choice;
+
+  std::cout << "Input file: ";
+  std::cin >> inputFile;
+
+  std::cout << "Output file: ";
+  std::cin >> outputFile;
+
+  std::cout << "Key (shift amount): ";
+  std::cin >> key;
+
+  if (choice == 1)
+     encryptFile(inputFile, outputFile, key);
+  else if (choice == 2)
+      decryptFile(inputFile, outputFile, key);
+
+  std::cout << "Process Complete.\n";
+
+  return 0;
+}
