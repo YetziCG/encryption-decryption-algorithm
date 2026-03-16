@@ -36,7 +36,7 @@ string transpose(string text) {
 void encryptFile(string inputFile, string outputFile, int key) {
   ifstream inFile(inputFile);
   ofstream outFile(outputFile);
-  string text((ifstreambuf_iterator<char>(inFile)), ifstreambuf_iterator<char>());
+  string text((istreambuf_iterator<char>(inFile)), istreambuf_iterator<char>());
   
   text = shiftEncrypt(text, key); //The file being encrypted with shifting 
   text = transpose(text); // The file being encrypted using tranposition
@@ -54,7 +54,7 @@ void decryptFile(string inputFile, string outputFile, int key) {
   ifstream inFile(inputFile);
   ofstream outFile(outputFile);
   
-  string text((ifstreambuf_iterator<char>(inFile)), ifstreambuf_iterator<char>());
+  string text((istreambuf_iterator<char>(inFile)), istreambuf_iterator<char>());
   
   text = transpose(text); //revsering the transposition first
   text =  shiftDecrypt(text, key); //revversing the shift second to complete the full decrypted file
