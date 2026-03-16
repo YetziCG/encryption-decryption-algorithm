@@ -24,8 +24,9 @@ string transpose(string text) {
   for (int i = 0; i < text.length() - 1; i+=2) {
     char temp = text[i];
     text[i] = text[i + 1];
-    text[i + 1] = temp
+    text[i + 1] = temp;
   }
+  return text;
 }
 //Same code is used for encrypting and decrypting
 
@@ -46,7 +47,7 @@ void encryptFile(string inputFile, string outputFile, int key) {
 }
 
 //Code to Decrypting the encrypted file
-void decryptFile(string inputFile, string outputFile, int keyt) {
+void decryptFile(string inputFile, string outputFile, int key) {
 
   ifstream inFile(inputFile);
   ofstream outFile(outputFile);
